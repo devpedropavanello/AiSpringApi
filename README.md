@@ -143,6 +143,12 @@ Content-Type: application/json
 
 O campo `amount` representa o valor em centavos.
 
+Regras de validação:
+
+- `description` é obrigatória e não pode conter apenas espaços;
+- `category` é obrigatória e deve ser uma das categorias aceitas;
+- `amount` deve ser um número inteiro maior que zero.
+
 ```bash
 curl -X POST http://localhost:8080/transactions \
   -H "Content-Type: application/json" \
@@ -161,6 +167,21 @@ Resposta: `201 Created`
 ```
 
 > O UUID acima é apenas ilustrativo. Atualmente, o campo `amount` da resposta mantém o valor numérico recebido em centavos.
+
+Quando algum campo é inválido, a API responde com `400 Bad Request` no formato `application/problem+json`:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Invalid request",
+  "status": 400,
+  "detail": "One or more fields are invalid",
+  "instance": "/transactions",
+  "errors": {
+    "amount": "must be greater than zero"
+  }
+}
+```
 
 ### Consultar transações por categoria
 
